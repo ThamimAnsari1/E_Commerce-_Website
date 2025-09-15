@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+
+<div class="row">
+  <div class="col-md-8  col-ms-12"><table class="table table-dark table-hover">
+    <h3>Availeble Itmes</h3>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Barcode</th>
+      <th>Option</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    {% include 'includes/model.html' %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.price }}</td>
+      <td>{{ item.barcode }}</td>
+      <td>
+        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#infoModal-{{item.id}}">More Info</button>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#purchasModal-{{item.id}}">Purchase</button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+  <div class="col-md-4 col-ms-12"><h3>Itmes owned</h3>
+
+    <div class="row">
+      {% for own_item in ownd_item %}
+      {% include 'includes/own_item_model.html' %}
+      <div class="col-sm-6 " style="margin-bottom: 15px;">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{own_item.name}}</h5><hr>
+            <p class="card-text"> <strong> This item costs Rs: {{own_item.price}} </strong> </p>
+
+            <button type="button" class="btn btn-outline-danger" style="margin-bottom: 15px;" 
+                      data-bs-toggle="modal" data-bs-target="#salesModal-{{own_item.id}}">
+                      
+                      Sell this item
+
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+{% endblock %}

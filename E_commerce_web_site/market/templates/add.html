@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add Items{% endblock %}
+{% block content %}
+<form method="post">
+  <label>Name</label>
+  <input type="text" name="name" class="form-control"><br>
+  <label>Price</label>
+  <input type="number" name="price" class="form-control"><br>
+  <label>Barcode</label>
+  <input type="text" name="barcode" class="form-control"><br>
+  <label>Description</label>
+  <textarea name="description" class="form-control"></textarea><br>
+  <button class="btn btn-primary">Add Item</button>
+</form>
+{% endblock %}

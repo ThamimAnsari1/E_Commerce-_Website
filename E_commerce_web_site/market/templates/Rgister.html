@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Register Form</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.name.label }} {{ form.name(class="form-control") }}
+  {{ form.email.label }} {{ form.email(class="form-control") }}
+  {{ form.Password1.label }} {{ form.Password1(class="form-control") }}
+  {{ form.Password2.label }} {{ form.Password2(class="form-control") }}
+  <br>
+  {{ form.submit(class="btn btn-lg btn-primary") }}
+  <br><br>
+  <h5>Already have an account?</h5>
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('login') }}">Login</a>
+</form>
+{% endblock %}

@@ -1,0 +1,31 @@
+
+<!-- sales -->
+<div class="modal fade" id="salesModal-{{own_item.id}}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{own_item.name}}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+         <form method="post">
+          
+          {{ sellform.hidden_tag() }}
+          <h4 class="text-center">Are you sure you wnat to sell {{own_item.name}} for Rs.{{own_item.price}} ? </h4>
+          <h6 class="text-center" > By clicking sell item, you are conforming the sale of this item !</h6>
+          <input id="sell_item" name="sell_item" type="hidden" value="{{own_item.name}}">
+          {{sellform.submit(class="btn btn-outline-danger w-100 btn-block")}}
+
+
+        </form>
+        
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+       
+       
+      </div>
+      
+    </div>
+  </div>
+</div>

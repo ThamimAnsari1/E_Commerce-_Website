@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1>Login Form</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {{ form.name.label }} {{ form.name(class="form-control") }}
+  {{ form.Password.label }} {{ form.Password(class="form-control") }}
+  <br>
+  {{ form.submit(class="btn btn-lg btn-primary") }}
+  <br><br>
+  <h5>New to the site?</h5>
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('register') }}">Register</a>
+</form>
+{% endblock %}
